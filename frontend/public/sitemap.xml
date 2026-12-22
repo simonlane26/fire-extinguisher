@@ -167,6 +167,34 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://firexcheck.com/blog/fire-door-inspection-checklist</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://firexcheck.com/blog/emergency-lighting-test-checklist</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://firexcheck.com/blog/fire-alarm-weekly-test-log-template</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://firexcheck.com/blog/fire-risk-assessment-checklist</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- FAQ -->
   <url>
     <loc>https://firexcheck.com/faq</loc>

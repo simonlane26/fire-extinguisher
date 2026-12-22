@@ -21,6 +21,218 @@ export interface EmailOptions {
 
 type EmailProvider = 'resend' | 'smtp' | 'none';
 
+export type ChecklistType =
+  | 'fire_extinguisher'
+  | 'fire_door'
+  | 'emergency_lighting'
+  | 'fire_alarm'
+  | 'fire_risk_assessment';
+
+interface ChecklistConfig {
+  subject: string;
+  heroTitle: string;
+  intro: string;
+  sections: { title: string; items: string[] }[];
+  ctaPrompt: string;
+}
+
+const CHECKLISTS: Record<ChecklistType, ChecklistConfig> = {
+  fire_extinguisher: {
+    subject: 'Your fire extinguisher compliance checklist',
+    heroTitle: 'Fire Extinguisher Compliance Checklist',
+    intro: `Here's a practical, BS 5306-based checklist you can use on-site today — no software required.
+      Print it, laminate it, or just work through it on your phone.`,
+    sections: [
+      {
+        title: 'Monthly visual check — anyone on site can do this',
+        items: [
+          'Extinguisher is in its designated location, visible and unobstructed',
+          'Pressure gauge needle sits in the green zone (or correct weight for CO2 units)',
+          'Safety pin and tamper seal are intact and unbroken',
+          'Hose/horn is free from cracks, blockages or damage',
+          'Body is free from corrosion, dents or damage',
+          'Operating instructions label is legible and facing outward',
+          'Inspection tag/record is present and up to date',
+          'Nothing is stored in front of or on top of the extinguisher',
+        ],
+      },
+      {
+        title: 'Annual service (BS 5306-3) — competent person required',
+        items: [
+          'Basic service carried out by a qualified engineer',
+          'Extended service (5-yearly, or 10-yearly for CO2) discharge test completed where due',
+          'Extinguisher re-commissioned or refilled if discharged or out of specification',
+          'New service tag attached with date and engineer details',
+          'Any defects logged with remedial action scheduled',
+          'Fire action notices and extinguisher signage checked for visibility',
+        ],
+      },
+      {
+        title: 'Record-keeping',
+        items: [
+          'Every inspection logged against the specific extinguisher, not just the site',
+          'Records retained and ready to produce for an AHJ or insurer audit at any time',
+          'Reminders set for the next due date on every unit',
+        ],
+      },
+    ],
+    ctaPrompt: 'Want this tracked automatically instead of on paper — QR-tagged, scheduled, and audit-ready?',
+  },
+  fire_door: {
+    subject: 'Your fire door inspection checklist',
+    heroTitle: 'Fire Door Inspection Checklist',
+    intro: `Here's a practical fire door checklist covering the core checks every fire door needs, plus the
+      more frequent checks that apply to communal doors.`,
+    sections: [
+      {
+        title: 'Every fire door — core checks',
+        items: [
+          'Door closes completely into the frame without being forced',
+          'Door closes properly from any angle, not just from fully open',
+          'Door opens freely in the direction of escape travel',
+          'Gaps between door and frame are 4mm or less',
+          'Hinges are secure, undamaged and not missing screws',
+          'Self-closing device closes the door fully every time, unassisted',
+          'Intumescent strip and smoke seal are intact and undamaged (where fitted)',
+          'Glazing, vents and letterbox are intact and unobstructed (where fitted)',
+          'Fire door signage is present and visible',
+          'No unauthorised holes, damage or modifications to the door leaf',
+        ],
+      },
+      {
+        title: 'Communal doors — check every 3 months',
+        items: [
+          'Stairway, corridor and lobby doors inspected on the shorter 3-month cycle',
+          'Door is never wedged, propped or held open',
+          'Access to the door is never obstructed',
+        ],
+      },
+      {
+        title: 'Record-keeping',
+        items: [
+          'Every inspection logged against the specific door, not just the building',
+          'Defects logged with remedial action and a priority assigned',
+          'Records retained and ready to produce for an audit at any time',
+        ],
+      },
+    ],
+    ctaPrompt: 'Want this tracked automatically instead of on paper — logged per door, scheduled, and audit-ready?',
+  },
+  emergency_lighting: {
+    subject: 'Your emergency lighting test checklist',
+    heroTitle: 'Emergency Lighting Test Checklist',
+    intro: `Covers the two tests BS 5266-1 requires — the monthly 30-second functional check, and the
+      annual full-duration discharge test.`,
+    sections: [
+      {
+        title: 'Monthly test (30 seconds) — anyone can do this',
+        items: [
+          'Simulate a mains failure and confirm every luminaire illuminates',
+          'Each luminaire switches back to charge mode once mains power is restored',
+          'Charge indicator LED is lit on each luminaire after the test',
+          'No luminaires are damaged, missing, or obstructed from view',
+          'Every escape route and exit sign luminaire is included in the test',
+        ],
+      },
+      {
+        title: 'Annual test — full rated duration',
+        items: [
+          'Full discharge test run for the luminaire’s rated duration (typically 3 hours)',
+          'Every luminaire still provides adequate illumination at the end of the full duration',
+          'Any luminaire that failed early is flagged for replacement',
+          'System allowed to recharge fully (usually 24 hours) before being left back in service',
+        ],
+      },
+      {
+        title: 'Record-keeping',
+        items: [
+          'Every test logged against the specific luminaire, not just the site',
+          'Failures logged with remedial action and a priority assigned',
+          'Records retained and ready to produce for an audit at any time',
+        ],
+      },
+    ],
+    ctaPrompt: 'Want this tracked automatically instead of on paper — logged per luminaire, scheduled, and audit-ready?',
+  },
+  fire_alarm: {
+    subject: 'Your fire alarm weekly test log template',
+    heroTitle: 'Fire Alarm Weekly Test Log Template',
+    intro: `The rolling log BS 5839-1 expects you to keep — a different call point tested each week, so
+      every call point gets tested at least once a year.`,
+    sections: [
+      {
+        title: 'Weekly test',
+        items: [
+          'A different manual call point tested each week on a rotating basis',
+          'Alarm activates correctly and sounders are audible throughout the building',
+          'Panel indicates the correct zone for the call point tested',
+          'System resets cleanly back to normal after the test',
+          'Any faults shown on the panel are recorded and reported immediately',
+        ],
+      },
+      {
+        title: 'Also worth checking weekly',
+        items: [
+          'Panel is in normal mode with no outstanding faults showing',
+          'Battery/charger indicator on the panel reads correctly',
+          'Log entry made with the date, call point tested, and result',
+        ],
+      },
+      {
+        title: 'Record-keeping',
+        items: [
+          'Every weekly test logged with the zone and call point reference',
+          'A clear record of which call point is due next week',
+          'Records retained and ready to produce for an audit at any time',
+        ],
+      },
+    ],
+    ctaPrompt: 'Want this logged automatically instead of on paper — with the next call point tracked for you?',
+  },
+  fire_risk_assessment: {
+    subject: 'Your fire risk assessment checklist',
+    heroTitle: 'Fire Risk Assessment Checklist',
+    intro: `The areas a fire risk assessment under the Regulatory Reform (Fire Safety) Order 2005 needs to
+      cover — a starting point, not a substitute for a competent assessor.`,
+    sections: [
+      {
+        title: 'Means of escape',
+        items: [
+          'Escape routes are unobstructed and lead to a place of safety',
+          'Fire doors along escape routes close properly and aren’t wedged open',
+          'Escape route and exit signage is visible and illuminated',
+          'Travel distances to the nearest exit are within recommended limits',
+        ],
+      },
+      {
+        title: 'Detection, warning and fire fighting equipment',
+        items: [
+          'Fire alarm system is adequate for the size and use of the premises',
+          'Detection covers all relevant areas and is tested and maintained on schedule',
+          'Extinguishers are suitable for the risks present and correctly located',
+          'Extinguishers are inspected monthly and serviced annually',
+        ],
+      },
+      {
+        title: 'People at risk',
+        items: [
+          'Vulnerable people have a personal emergency evacuation plan (PEEP) where needed',
+          'Staff are trained in fire procedures and evacuation roles',
+        ],
+      },
+      {
+        title: 'Management and records',
+        items: [
+          'A written record of the assessment is kept (mandatory for 5+ employees)',
+          'Action plan dates and owners assigned for any significant findings',
+          'Assessment reviewed regularly and after any material change to the premises',
+        ],
+      },
+    ],
+    ctaPrompt: 'Want the follow-up actions from your assessment tracked automatically instead of on paper?',
+  },
+};
+
 @Injectable()
 export class EmailService {
   private transporter: nodemailer.Transporter | null = null;
@@ -719,11 +931,11 @@ export class EmailService {
     });
   }
 
-  // ==================== LEAD MAGNET: COMPLIANCE CHECKLIST ====================
+  // ==================== LEAD MAGNET: COMPLIANCE CHECKLISTS ====================
 
-  async sendComplianceChecklistEmail(email: string): Promise<boolean> {
+  async sendComplianceChecklistEmail(email: string, checklistType?: ChecklistType): Promise<boolean> {
     const appUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-    const subject = 'Your fire extinguisher compliance checklist';
+    const config = CHECKLISTS[checklistType ?? 'fire_extinguisher'] ?? CHECKLISTS.fire_extinguisher;
 
     const section = (title: string, items: string[]) => `
       <div style="margin: 0 0 28px 0;">
@@ -747,7 +959,7 @@ export class EmailService {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fire Extinguisher Compliance Checklist</title>
+  <title>${config.heroTitle}</title>
 </head>
 <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background-color: #F7F4EE;">
   <div style="max-width: 600px; margin: 0 auto; padding: 32px 20px;">
@@ -755,44 +967,19 @@ export class EmailService {
 
       <div style="background: #B8121F; color: #ffffff; padding: 28px 32px;">
         <p style="margin: 0; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85;">FirexCheck</p>
-        <h1 style="margin: 8px 0 0 0; font-size: 22px; font-weight: 700;">Fire Extinguisher Compliance Checklist</h1>
+        <h1 style="margin: 8px 0 0 0; font-size: 22px; font-weight: 700;">${config.heroTitle}</h1>
       </div>
 
       <div style="padding: 32px;">
         <p style="margin: 0 0 20px 0; font-size: 15px; color: #1C1B18; line-height: 1.6;">
-          Here's a practical, BS 5306-based checklist you can use on-site today — no software required.
-          Print it, laminate it, or just work through it on your phone.
+          ${config.intro}
         </p>
 
-        ${section('Monthly visual check — anyone on site can do this', [
-          'Extinguisher is in its designated location, visible and unobstructed',
-          'Pressure gauge needle sits in the green zone (or correct weight for CO2 units)',
-          'Safety pin and tamper seal are intact and unbroken',
-          'Hose/horn is free from cracks, blockages or damage',
-          'Body is free from corrosion, dents or damage',
-          'Operating instructions label is legible and facing outward',
-          'Inspection tag/record is present and up to date',
-          'Nothing is stored in front of or on top of the extinguisher',
-        ])}
-
-        ${section('Annual service (BS 5306-3) — competent person required', [
-          'Basic service carried out by a qualified engineer',
-          'Extended service (5-yearly, or 10-yearly for CO2) discharge test completed where due',
-          'Extinguisher re-commissioned or refilled if discharged or out of specification',
-          'New service tag attached with date and engineer details',
-          'Any defects logged with remedial action scheduled',
-          'Fire action notices and extinguisher signage checked for visibility',
-        ])}
-
-        ${section('Record-keeping', [
-          'Every inspection logged against the specific extinguisher, not just the site',
-          'Records retained and ready to produce for an AHJ or insurer audit at any time',
-          'Reminders set for the next due date on every unit',
-        ])}
+        ${config.sections.map(s => section(s.title, s.items)).join('')}
 
         <div style="background: #FBF9F4; border: 1px solid #E3DDD1; border-radius: 6px; padding: 20px 24px; margin: 28px 0 8px 0; text-align: center;">
           <p style="margin: 0 0 14px 0; font-size: 14px; color: #6E675E;">
-            Want this tracked automatically instead of on paper — QR-tagged, scheduled, and audit-ready?
+            ${config.ctaPrompt}
           </p>
           <a href="${appUrl}/signup" style="display: inline-block; background: #B8121F; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 4px; font-size: 14.5px; font-weight: 600;">
             Start Free Trial
@@ -809,7 +996,7 @@ export class EmailService {
 </html>
     `;
 
-    return this.sendEmail({ to: email, subject, html });
+    return this.sendEmail({ to: email, subject: config.subject, html });
   }
 
   getConfigurationStatus(): { configured: boolean; message: string; provider: string } {

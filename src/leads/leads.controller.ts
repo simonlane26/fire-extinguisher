@@ -10,7 +10,11 @@ export class LeadsController {
   @Public()
   @Throttle({ default: { limit: 5, ttl: 3600000 } }) // 5 per hour per IP
   @Post('checklist-signup')
-  async checklistSignup(@Body('email') email: string) {
-    return this.leadsService.captureChecklistLead(email);
+  async checklistSignup(
+    @Body('email') email: string,
+    @Body('source') source?: string,
+    @Body('checklistType') checklistType?: string,
+  ) {
+    return this.leadsService.captureChecklistLead(email, source, checklistType);
   }
 }

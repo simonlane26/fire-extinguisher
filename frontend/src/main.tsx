@@ -26,6 +26,10 @@ import BlogBs5306Page from './pages/BlogBs5306Page';
 import BlogInspectionChecklistPage from './pages/BlogInspectionChecklistPage';
 import BlogServicingFrequencyPage from './pages/BlogServicingFrequencyPage';
 import BlogComplianceMonitoringPage from './pages/BlogComplianceMonitoringPage';
+import BlogFireDoorChecklistPage from './pages/BlogFireDoorChecklistPage';
+import BlogEmergencyLightingChecklistPage from './pages/BlogEmergencyLightingChecklistPage';
+import BlogFireAlarmTestLogPage from './pages/BlogFireAlarmTestLogPage';
+import BlogFireRiskAssessmentChecklistPage from './pages/BlogFireRiskAssessmentChecklistPage';
 import PublicVerificationPage from './pages/PublicVerificationPage';
 import SignupPage from './pages/SignupPage';
 import VerifyEmailPage from './pages/VerifyEmailPage';
@@ -66,6 +70,10 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <Route path="/blog/fire-extinguisher-inspection-checklist" element={<BlogInspectionChecklistPage />} />
         <Route path="/blog/how-often-fire-extinguishers-serviced-uk" element={<BlogServicingFrequencyPage />} />
         <Route path="/blog/fire-safety-compliance-monitoring" element={<BlogComplianceMonitoringPage />} />
+        <Route path="/blog/fire-door-inspection-checklist" element={<BlogFireDoorChecklistPage />} />
+        <Route path="/blog/emergency-lighting-test-checklist" element={<BlogEmergencyLightingChecklistPage />} />
+        <Route path="/blog/fire-alarm-weekly-test-log-template" element={<BlogFireAlarmTestLogPage />} />
+        <Route path="/blog/fire-risk-assessment-checklist" element={<BlogFireRiskAssessmentChecklistPage />} />
 
         {/* Public routes */}
         <Route path="/verify/:id" element={<PublicVerificationPage />} />

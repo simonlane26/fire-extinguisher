@@ -23,6 +23,26 @@ const POSTS = [
     title: 'Fire Safety Compliance Monitoring: What It Means and How It Works',
     desc: 'Why monitoring is a different job from inspecting, who’s legally responsible for it, and where manual systems usually break down.',
   },
+  {
+    to: '/blog/fire-door-inspection-checklist',
+    title: 'Fire Door Inspection Checklist (Free Template)',
+    desc: 'The core checks every fire door needs, plus the extra checks that apply to communal doors — ready to use today.',
+  },
+  {
+    to: '/blog/emergency-lighting-test-checklist',
+    title: 'Emergency Lighting Test Checklist (Free Template)',
+    desc: 'The monthly functional test and the annual full-duration test under BS 5266-1, laid out as a checklist.',
+  },
+  {
+    to: '/blog/fire-alarm-weekly-test-log-template',
+    title: 'Fire Alarm Weekly Test Log Template (Free)',
+    desc: 'The rolling call-point log BS 5839-1 expects you to keep, laid out as a ready-to-use template.',
+  },
+  {
+    to: '/blog/fire-risk-assessment-checklist',
+    title: 'Fire Risk Assessment Checklist (Free Template)',
+    desc: 'The areas a fire risk assessment needs to cover under the Regulatory Reform (Fire Safety) Order 2005.',
+  },
 ];
 
 export default function BlogIndexPage() {

@@ -174,11 +174,15 @@ export async function forgotPassword(email: string): Promise<{ message: string }
   return res.json();
 }
 
-export async function requestComplianceChecklist(email: string): Promise<{ message: string }> {
+export async function requestComplianceChecklist(
+  email: string,
+  checklistType?: 'fire_extinguisher' | 'fire_door' | 'emergency_lighting' | 'fire_alarm' | 'fire_risk_assessment',
+  source?: string,
+): Promise<{ message: string }> {
   const res = await fetch(`${API_BASE}/leads/checklist-signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email, checklistType, source }),
   });
 
   if (!res.ok) {

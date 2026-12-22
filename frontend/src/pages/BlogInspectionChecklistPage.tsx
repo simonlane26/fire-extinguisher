@@ -33,7 +33,7 @@ export default function BlogInspectionChecklistPage() {
     setStatus('submitting');
     setError('');
     try {
-      await requestComplianceChecklist(email);
+      await requestComplianceChecklist(email, 'fire_extinguisher', 'blog-fire-extinguisher-checklist');
       setStatus('success');
     } catch (err: any) {
       setStatus('error');
@@ -69,6 +69,10 @@ export default function BlogInspectionChecklistPage() {
           The monthly visual check, laid out as a checklist you can use today — no sign-up required
           to read it. Print it, or skip the paper entirely and run it from a phone.
         </p>
+        <div className="compare-cta-actions" style={{ justifyContent: 'flex-start' }}>
+          <a className="btn-primary magnetic" href="#get-checklist">Get the Checklist Emailed to Me</a>
+          <button type="button" className="btn-outline magnetic" onClick={goToSignup}>Try FireXCheck Free</button>
+        </div>
       </div>
 
       <div className="wrap compare-section">
@@ -108,7 +112,7 @@ export default function BlogInspectionChecklistPage() {
         </p>
       </div>
 
-      <div className="wrap compare-section">
+      <div className="wrap compare-section" id="get-checklist">
         <h2>Want this as a printable checklist, emailed to you?</h2>
         {status === 'success' ? (
           <div className="checklist-success">Check your inbox — your checklist is on its way.</div>
@@ -180,7 +184,9 @@ export default function BlogInspectionChecklistPage() {
           <div className="also-included">
             <Link to="/blog/what-is-bs-5306">Blog · What Is BS 5306-3?</Link>
             <Link to="/blog/how-often-fire-extinguishers-serviced-uk">Blog · How Often Do Extinguishers Need Servicing?</Link>
-            <Link to="/blog/fire-safety-compliance-monitoring">Blog · Fire Safety Compliance Monitoring</Link>
+            <Link to="/blog/fire-door-inspection-checklist">Blog · Fire Door Inspection Checklist</Link>
+            <Link to="/blog/emergency-lighting-test-checklist">Blog · Emergency Lighting Test Checklist</Link>
+            <Link to="/blog/fire-alarm-weekly-test-log-template">Blog · Fire Alarm Weekly Test Log Template</Link>
             <Link to="/resources/what-is-fire-extinguisher-inspection-software">Resources · What Is Fire Extinguisher Inspection Software?</Link>
           </div>
           <div className="rev">
