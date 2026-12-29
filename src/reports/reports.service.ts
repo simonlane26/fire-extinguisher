@@ -83,7 +83,7 @@ export class ReportsService {
       });
 
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
 
       // Wait for all images to load
       await page.evaluate(() => {
@@ -371,7 +371,7 @@ export class ReportsService {
       });
 
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
 
       // Wait for all images to load
       await page.evaluate(() => {
@@ -512,7 +512,7 @@ export class ReportsService {
       page.on('console', msg => console.log('PAGE LOG:', msg.text()));
       page.on('pageerror', error => console.log('PAGE ERROR:', error));
 
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
 
       // Wait for all images (logo and photo) to load and log their status
       const imageLoadResults = await page.evaluate(() => {
@@ -783,7 +783,7 @@ export class ReportsService {
       });
 
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
 
       // Wait for all images to load
       await page.evaluate(() => {
@@ -923,7 +923,7 @@ export class ReportsService {
       });
 
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
 
       // Wait for all images to load
       await page.evaluate(() => {
@@ -1061,7 +1061,7 @@ export class ReportsService {
       });
 
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
 
       await page.evaluate(() => {
         return Promise.all(
@@ -1232,7 +1232,7 @@ export class ReportsService {
         args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
       });
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
       const pdfBuffer = Buffer.from(await page.pdf({ format: 'A4', printBackground: true }));
       return pdfBuffer;
     } finally {
@@ -2040,7 +2040,7 @@ export class ReportsService {
         args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
       });
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: 'networkidle0' });
+      await page.setContent(html, { waitUntil: 'load' });
       return Buffer.from(await page.pdf({ format: 'A4', printBackground: true }));
     } finally {
       if (browser) await browser.close();
