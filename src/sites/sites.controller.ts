@@ -7,10 +7,13 @@ import {
   Body,
   Param,
   UseGuards,
+  ForbiddenException,
 } from '@nestjs/common';
 import { SitesService } from './sites.service';
 import { TenantGuard } from '../auth/tenant.guard';
 import { CurrentUser, CurrentUserData } from '../auth/decorators/current-user.decorator';
+
+const canManageSites = (role: string) => ['admin', 'super_admin'].includes(role);
 
 @Controller('sites')
 @UseGuards(TenantGuard)
@@ -31,6 +34,9 @@ export class SitesController {
       contactEmail?: string;
     },
   ) {
+    if (!canManageSites(user.role)) {
+      throw new ForbiddenException('Only admins can create sites');
+    }
     return this.sitesService.create(user.tenantId, body);
   }
 
@@ -63,6 +69,9 @@ export class SitesController {
       status?: string;
     },
   ) {
+    if (!canManageSites(user.role)) {
+      throw new ForbiddenException('Only admins can update sites');
+    }
     return this.sitesService.update(user.tenantId, id, body);
   }
 
@@ -71,6 +80,9 @@ export class SitesController {
     @CurrentUser() user: CurrentUserData,
     @Param('id') id: string,
   ) {
+    if (!canManageSites(user.role)) {
+      throw new ForbiddenException('Only admins can delete sites');
+    }
     return this.sitesService.delete(user.tenantId, id);
   }
 }

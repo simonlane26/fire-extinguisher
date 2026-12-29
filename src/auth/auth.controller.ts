@@ -186,7 +186,10 @@ export class AuthController {
       complianceStandard?: string;
     },
   ) {
-    const isAdmin = ['admin', 'super_admin'].includes(user.role);
+    // Only admins and super_admins can update tenant settings
+    if (!['admin', 'super_admin'].includes(user.role)) {
+      throw new ForbiddenException('Only admins can update tenant settings');
+    }
 
     if (body.complianceStandard !== undefined && !['BS', 'IS'].includes(body.complianceStandard)) {
       throw new BadRequestException('Invalid compliance standard');
@@ -202,9 +205,8 @@ export class AuthController {
         ...(body.primaryColor !== undefined && { primaryColor: body.primaryColor }),
         ...(body.secondaryColor !== undefined && { secondaryColor: body.secondaryColor }),
         ...(body.logoUrl !== undefined && { logoUrl: body.logoUrl }),
-        // Only admins can change feature flags / compliance policy
-        ...(isAdmin && body.stockManagementEnabled !== undefined && { stockManagementEnabled: body.stockManagementEnabled }),
-        ...(isAdmin && body.complianceStandard !== undefined && { complianceStandard: body.complianceStandard }),
+        ...(body.stockManagementEnabled !== undefined && { stockManagementEnabled: body.stockManagementEnabled }),
+        ...(body.complianceStandard !== undefined && { complianceStandard: body.complianceStandard }),
       },
     });
 
@@ -263,6 +265,11 @@ export class AuthController {
     @CurrentUser() user: CurrentUserData,
     @UploadedFile() file: Express.Multer.File,
   ) {
+    // Only admins and super_admins can change tenant branding
+    if (!['admin', 'super_admin'].includes(user.role)) {
+      throw new ForbiddenException('Only admins can upload a tenant logo');
+    }
+
     // Validate file was uploaded
     if (!file) {
       throw new BadRequestException('No file uploaded');

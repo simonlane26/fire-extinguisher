@@ -1,7 +1,9 @@
-import { Controller, Get, Post, Delete, Body, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Body, Param, UseGuards, ForbiddenException } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { TenantGuard } from '../auth/tenant.guard';
 import { CurrentUser, CurrentUserData } from '../auth/decorators/current-user.decorator';
+
+const canManageSiteAccess = (role: string) => ['admin', 'super_admin', 'manager'].includes(role);
 
 @Controller('users')
 @UseGuards(TenantGuard)
@@ -41,6 +43,9 @@ export class UsersController {
     @Param('userId') userId: string,
     @Param('siteId') siteId: string,
   ) {
+    if (!canManageSiteAccess(user.role)) {
+      throw new ForbiddenException('Only admins and managers can manage site access');
+    }
     return this.usersService.grantSiteAccess(user.tenantId, userId, siteId);
   }
 
@@ -53,6 +58,9 @@ export class UsersController {
     @Param('userId') userId: string,
     @Param('siteId') siteId: string,
   ) {
+    if (!canManageSiteAccess(user.role)) {
+      throw new ForbiddenException('Only admins and managers can manage site access');
+    }
     return this.usersService.revokeSiteAccess(user.tenantId, userId, siteId);
   }
 
@@ -65,6 +73,9 @@ export class UsersController {
     @Param('userId') userId: string,
     @Body('siteIds') siteIds: string[],
   ) {
+    if (!canManageSiteAccess(user.role)) {
+      throw new ForbiddenException('Only admins and managers can manage site access');
+    }
     return this.usersService.setSiteAccess(user.tenantId, userId, siteIds);
   }
 }
