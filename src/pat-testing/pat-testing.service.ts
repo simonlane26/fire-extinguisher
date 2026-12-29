@@ -24,7 +24,15 @@ export class PATTestingService {
     location: string; applianceClass?: string; notes?: string;
   }) {
     return this.prisma.pATAppliance.create({
-      data: { tenantId, ...dto },
+      data: {
+        tenantId,
+        siteId: dto.siteId,
+        applianceRef: dto.applianceRef,
+        description: dto.description,
+        location: dto.location,
+        applianceClass: dto.applianceClass ?? null,
+        notes: dto.notes ?? null,
+      },
       include: { site: { select: { id: true, name: true } } },
     });
   }
@@ -34,7 +42,15 @@ export class PATTestingService {
     applianceClass: string; notes: string;
   }>) {
     await this.assertApplianceOwner(tenantId, id);
-    return this.prisma.pATAppliance.update({ where: { id, tenantId }, data: dto });
+    // Only known fields are copied — never spread the raw body, which could
+    // otherwise carry a tenantId and move this record into another tenant.
+    const data: Record<string, unknown> = {};
+    if (dto.applianceRef !== undefined) data.applianceRef = dto.applianceRef;
+    if (dto.description !== undefined) data.description = dto.description;
+    if (dto.location !== undefined) data.location = dto.location;
+    if (dto.applianceClass !== undefined) data.applianceClass = dto.applianceClass;
+    if (dto.notes !== undefined) data.notes = dto.notes;
+    return this.prisma.pATAppliance.update({ where: { id, tenantId }, data });
   }
 
   async deleteAppliance(tenantId: string, id: string) {

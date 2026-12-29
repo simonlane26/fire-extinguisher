@@ -91,7 +91,20 @@ export class FireDoorsService {
     }>,
   ) {
     await this.assertDoorOwner(tenantId, id);
-    const data: Record<string, unknown> = { ...dto };
+    // Only known fields are copied — never spread the raw body, which could
+    // otherwise carry a tenantId and move this record into another tenant.
+    const data: Record<string, unknown> = {};
+    if (dto.doorRef !== undefined) data.doorRef = dto.doorRef;
+    if (dto.location !== undefined) data.location = dto.location;
+    if (dto.doorType !== undefined) data.doorType = dto.doorType;
+    if (dto.fireRating !== undefined) data.fireRating = dto.fireRating;
+    if (dto.manufacturer !== undefined) data.manufacturer = dto.manufacturer;
+    if (dto.hasIntumescentStrips !== undefined) data.hasIntumescentStrips = dto.hasIntumescentStrips;
+    if (dto.hasSmokeSeal !== undefined) data.hasSmokeSeal = dto.hasSmokeSeal;
+    if (dto.hasLetterbox !== undefined) data.hasLetterbox = dto.hasLetterbox;
+    if (dto.hasAirTransferGrille !== undefined) data.hasAirTransferGrille = dto.hasAirTransferGrille;
+    if (dto.hasGlazing !== undefined) data.hasGlazing = dto.hasGlazing;
+    if (dto.notes !== undefined) data.notes = dto.notes;
     if (dto.installationDate !== undefined) {
       data.installationDate = dto.installationDate ? new Date(dto.installationDate) : null;
     }

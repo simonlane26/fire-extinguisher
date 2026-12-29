@@ -70,13 +70,21 @@ export class FireAlarmService {
     installDate: string; notes: string;
   }>) {
     await this.assertSystemOwner(tenantId, id);
-    return this.prisma.fireAlarmSystem.update({
-      where: { id, tenantId },
-      data: {
-        ...dto,
-        ...(dto.installDate ? { installDate: new Date(dto.installDate) } : {}),
-      },
-    });
+    // Only known fields are copied — never spread the raw body, which could
+    // otherwise carry a tenantId and move this record into another tenant.
+    const data: Record<string, unknown> = {};
+    if (dto.systemRef !== undefined) data.systemRef = dto.systemRef;
+    if (dto.name !== undefined) data.name = dto.name;
+    if (dto.panelMake !== undefined) data.panelMake = dto.panelMake;
+    if (dto.panelModel !== undefined) data.panelModel = dto.panelModel;
+    if (dto.panelSerial !== undefined) data.panelSerial = dto.panelSerial;
+    if (dto.arcCompany !== undefined) data.arcCompany = dto.arcCompany;
+    if (dto.arcNumber !== undefined) data.arcNumber = dto.arcNumber;
+    if (dto.notes !== undefined) data.notes = dto.notes;
+    if (dto.installDate !== undefined) {
+      data.installDate = dto.installDate ? new Date(dto.installDate) : null;
+    }
+    return this.prisma.fireAlarmSystem.update({ where: { id, tenantId }, data });
   }
 
   async deleteSystem(tenantId: string, id: string) {
@@ -99,7 +107,14 @@ export class FireAlarmService {
   }) {
     await this.assertSystemOwner(tenantId, systemId);
     return this.prisma.fireAlarmCallPoint.create({
-      data: { tenantId, systemId, ...dto },
+      data: {
+        tenantId,
+        systemId,
+        pointRef: dto.pointRef,
+        location: dto.location ?? null,
+        floor: dto.floor ?? null,
+        zone: dto.zone ?? null,
+      },
     });
   }
 
@@ -107,7 +122,14 @@ export class FireAlarmService {
     pointRef: string; location?: string; floor?: string; zone?: string;
   }[]) {
     await this.assertSystemOwner(tenantId, systemId);
-    const data = rows.map(r => ({ tenantId, systemId, ...r }));
+    const data = rows.map(r => ({
+      tenantId,
+      systemId,
+      pointRef: r.pointRef,
+      location: r.location ?? null,
+      floor: r.floor ?? null,
+      zone: r.zone ?? null,
+    }));
     return this.prisma.fireAlarmCallPoint.createMany({ data, skipDuplicates: true });
   }
 
@@ -162,12 +184,17 @@ export class FireAlarmService {
       },
     });
 
-    // For weekly tests, update the call point's lastTestedAt
+    // For weekly tests, update the call point's lastTestedAt — scoped to
+    // this system/tenant so a crafted callPointId can't touch another
+    // tenant's record
     if (dto.entryType === 'weekly' && dto.callPointId) {
-      await this.prisma.fireAlarmCallPoint.update({
-        where: { id: dto.callPointId },
+      const updated = await this.prisma.fireAlarmCallPoint.updateMany({
+        where: { id: dto.callPointId, systemId, tenantId },
         data: { lastTestedAt: new Date(dto.conductedAt) },
       });
+      if (updated.count === 0) {
+        throw new NotFoundException('Call point not found');
+      }
     }
 
     // Update the system's nextXxxDue field based on entry type
@@ -230,7 +257,7 @@ export class FireAlarmService {
       headless: true,
     });
     const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle0' });
+    await page.setContent(html, { waitUntil: 'load' });
     const pdfBuffer = await page.pdf({ format: 'A4', printBackground: true, margin: { top: '20mm', bottom: '20mm', left: '15mm', right: '15mm' } });
     await browser.close();
     return Buffer.from(pdfBuffer);

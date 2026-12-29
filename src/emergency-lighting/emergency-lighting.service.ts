@@ -33,7 +33,17 @@ export class EmergencyLightingService {
     },
   ) {
     return (this.prisma.emergencyLuminaire as any).create({
-      data: { tenantId, ...dto },
+      data: {
+        tenantId,
+        siteId: dto.siteId,
+        luminaireRef: dto.luminaireRef,
+        description: dto.description,
+        location: dto.location,
+        luminaireType: dto.luminaireType,
+        fittingType: dto.fittingType ?? null,
+        zone: dto.zone ?? null,
+        notes: dto.notes ?? null,
+      },
       include: { site: { select: { id: true, name: true } } },
     });
   }
@@ -52,7 +62,17 @@ export class EmergencyLightingService {
     }>,
   ) {
     await this.assertLuminaireOwner(tenantId, id);
-    return (this.prisma.emergencyLuminaire as any).update({ where: { id, tenantId }, data: dto });
+    // Only known fields are copied — never spread the raw body, which could
+    // otherwise carry a tenantId and move this record into another tenant.
+    const data: Record<string, unknown> = {};
+    if (dto.luminaireRef !== undefined) data.luminaireRef = dto.luminaireRef;
+    if (dto.description !== undefined) data.description = dto.description;
+    if (dto.location !== undefined) data.location = dto.location;
+    if (dto.luminaireType !== undefined) data.luminaireType = dto.luminaireType;
+    if (dto.fittingType !== undefined) data.fittingType = dto.fittingType;
+    if (dto.zone !== undefined) data.zone = dto.zone;
+    if (dto.notes !== undefined) data.notes = dto.notes;
+    return (this.prisma.emergencyLuminaire as any).update({ where: { id, tenantId }, data });
   }
 
   async deleteLuminaire(tenantId: string, id: string) {

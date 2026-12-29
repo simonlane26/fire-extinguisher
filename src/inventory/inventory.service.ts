@@ -1,6 +1,23 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
+// Fields a client may set on an inventory item — excludes tenantId, id,
+// createdAt/updatedAt. Used for both create and update so neither can be
+// used to smuggle in a different tenantId via the request body.
+const EDITABLE_ITEM_FIELDS = [
+  'partNumber', 'partName', 'category', 'description', 'unitPrice',
+  'customerPrice', 'quantityInStock', 'minStockLevel', 'supplier',
+  'supplierPartNo', 'location', 'notes',
+] as const;
+
+function pickItemFields(data: Record<string, unknown>): Record<string, unknown> {
+  const picked: Record<string, unknown> = {};
+  for (const key of EDITABLE_ITEM_FIELDS) {
+    if (data[key] !== undefined) picked[key] = data[key];
+  }
+  return picked;
+}
+
 @Injectable()
 export class InventoryService {
   constructor(private prisma: PrismaService) {}
@@ -39,9 +56,9 @@ export class InventoryService {
   async createItem(tenantId: string, data: any) {
     return this.prisma.inventoryItem.create({
       data: {
-        ...data,
+        ...pickItemFields(data),
         tenantId,
-      },
+      } as any,
     });
   }
 
@@ -54,7 +71,7 @@ export class InventoryService {
 
     return this.prisma.inventoryItem.update({
       where: { id, tenantId },
-      data,
+      data: pickItemFields(data),
     });
   }
 
